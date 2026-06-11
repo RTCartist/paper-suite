@@ -1,0 +1,7 @@
+interface:
+  display_name: "Academic Writing"
+  short_description: "Polish and adapt academic manuscripts"
+  default_prompt: "Use $writing to polish this paragraph, fit it to a venue, or review it before submission."
+
+policy:
+  allow_implicit_invocation: true

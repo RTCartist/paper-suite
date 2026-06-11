@@ -1,0 +1,42 @@
+<!-- One-idea slide template
+     用途: 1 figure + 1 idea, 学术 deck 最常用
+     字号: 标题 28pt, bullet 22pt
+     布局: 左图 / 右文 (50/50 split), 或上图 / 下文
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>One-idea Slide</title>
+<style>
+    body { margin: 0; padding: 0; font-family: "Helvetica Neue", Arial, sans-serif; background: #ffffff; }
+    .slide { width: 1280px; height: 720px; padding: 60px 80px; box-sizing: border-box; }
+    .title { color: #1a1a1a; font-size: 28pt; font-weight: 700; line-height: 1.2; margin-bottom: 8px; }
+    .accent-bar { width: 60px; height: 3px; background: #0072B2; margin-bottom: 24px; }
+    .content { display: flex; gap: 40px; height: calc(100% - 110px); }
+    .left { flex: 1.2; display: flex; align-items: center; justify-content: center; background: #f8f9fa; border-radius: 4px; padding: 16px; }
+    .left-placeholder { color: #999; font-size: 18pt; text-align: center; }
+    .right { flex: 1; padding: 20px 0; }
+    .bullet { color: #1a1a1a; font-size: 22pt; line-height: 1.5; margin-bottom: 16px; padding-left: 24px; position: relative; }
+    .bullet::before { content: "▸"; position: absolute; left: 0; color: #0072B2; font-weight: 700; }
+    .highlight { color: #D55E00; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="slide">
+    <div class="title">[Takeaway Title — e.g. "Deeper networks are harder to train"]</div>
+    <div class="accent-bar"></div>
+    <div class="content">
+        <div class="left">
+            <div class="left-placeholder">[Figure here — embed your matplotlib/TikZ PNG or describe for later]</div>
+        </div>
+        <div class="right">
+            <div class="bullet">[First key point — e.g. "56-layer plain net has higher training error than 20-layer"]</div>
+            <div class="bullet">[Second key point — e.g. "Not overfitting — this is optimization, not generalization"]</div>
+            <div class="bullet"><span class="highlight">[Highlighted result — e.g. "Residual connection solves this"]</span></div>
+            <div class="bullet">[Caveat or detail — optional]</div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

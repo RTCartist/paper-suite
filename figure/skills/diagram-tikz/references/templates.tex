@@ -1,0 +1,99 @@
+% TikZ templates for academic figures
+% 独立可运行 (pdflatex file.tex)
+% 改 [USER CONTENT] 部分, 其余保留
+
+\documentclass[tikz,border=4pt]{standalone}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric, fit, backgrounds}
+
+% ===== 颜色 (Okabe-Ito 色盲安全) =====
+\definecolor{myblue}{RGB}{0,114,178}
+\definecolor{myorange}{RGB}{230,159,0}
+\definecolor{mygreen}{RGB}{0,158,115}
+\definecolor{myred}{RGB}{213,94,0}
+\definecolor{mygray}{RGB}{153,153,153}
+
+\begin{document}
+% =====================================================================
+% Template 1: Architecture (model structure)
+% =====================================================================
+\begin{tikzpicture}[
+    font=\small,
+    every node/.style={align=center, font=\small},
+    box/.style={draw, rectangle, minimum width=2cm, minimum height=0.7cm, thick, fill=myblue!20},
+    op/.style={draw, rectangle, rounded corners=3pt, minimum width=1.5cm, minimum height=0.6cm, thick, fill=myorange!20},
+    latent/.style={draw, ellipse, minimum width=1.5cm, minimum height=0.6cm, thick, fill=mygreen!20},
+    arrow/.style={-{Stealth[length=2mm]}, thick},
+    >={Stealth[length=2mm]}
+]
+
+% [USER CONTENT: replace these placeholder nodes with your model]
+\node[box] (input) {Input};
+\node[op, right=0.6cm of input] (conv) {Conv};
+\node[op, right=0.6cm of conv] (relu) {ReLU};
+\node[box, right=0.6cm of relu] (output) {Output};
+
+\draw[arrow] (input) -- (conv);
+\draw[arrow] (conv) -- (relu);
+\draw[arrow] (relu) -- (output);
+
+\end{tikzpicture}
+
+% =====================================================================
+% Template 2: Pipeline (data flow with branches)
+% =====================================================================
+\begin{tikzpicture}[
+    font=\small,
+    every node/.style={align=center, font=\small},
+    stage/.style={draw, rectangle, minimum width=2.2cm, minimum height=0.8cm, thick, fill=myblue!15},
+    data/.style={draw, trapezium, trapezium left angle=70, trapezium right angle=110, minimum width=1.8cm, minimum height=0.6cm, thick, fill=myorange!15},
+    out/.style={draw, rectangle, minimum width=2cm, minimum height=0.7cm, thick, fill=mygreen!15},
+    arrow/.style={-{Stealth[length=2mm]}, thick},
+    >={Stealth[length=2mm]}
+]
+
+% [USER CONTENT: replace with your pipeline]
+\node[data] (raw) {Raw Data};
+\node[stage, right=0.8cm of raw] (preprocess) {Preprocess};
+\node[stage, right=0.8cm of preprocess] (train) {Train};
+\node[out, right=0.8cm of train] (model) {Model};
+
+\draw[arrow] (raw) -- (preprocess);
+\draw[arrow] (preprocess) -- (train);
+\draw[arrow] (train) -- (model);
+
+% [Optional: branches, e.g. eval path]
+\node[stage, below=0.8cm of model] (eval) {Evaluate};
+\draw[arrow] (model) -- (eval);
+
+\end{tikzpicture}
+
+% =====================================================================
+% Template 3: Geometry (geometric illustration)
+% =====================================================================
+\begin{tikzpicture}[
+    font=\small,
+    every node/.style={align=center, font=\small},
+    point/.style={circle, draw, fill, inner sep=1pt},
+    arrow/.style={-{Stealth[length=2mm]}, thick},
+    >={Stealth[length=2mm]}
+]
+
+% [USER CONTENT: replace with your geometry]
+% Coordinate system
+\draw[->, thick] (0,0) -- (4,0) node[right] {x};
+\draw[->, thick] (0,0) -- (0,3) node[above] {y};
+
+% Two points and a vector
+\node[point, label=below:$x_1$] (x1) at (0.5, 0.5) {};
+\node[point, label=below:$x_2$] (x2) at (2.5, 1.5) {};
+\node[point, label=above:$x_3$] (x3) at (3.5, 2.0) {};
+
+\draw[arrow, myred, very thick] (x1) -- (x2) node[midway, above, sloped] {$\Delta x$};
+\draw[arrow, myred, very thick] (x2) -- (x3);
+
+% Optional region
+\draw[mygray, dashed] (0.2, 0.2) rectangle (4, 2.5) node[above right, mygray] {feasible region};
+
+\end{tikzpicture}
+
+\end{document}

@@ -1,0 +1,28 @@
+{
+  "name": "paper-suite",
+  "version": "0.3.0",
+  "description": "Academic workflow skills for paper writing, venue adaptation, publication-grade figures, and editable academic presentations.",
+  "owner": {
+    "name": "RTCartist"
+  },
+  "plugins": [
+    {
+      "name": "paper-suite",
+      "version": "0.3.0",
+      "source": "https://github.com/RTCartist/paper-suite",
+      "description": "Academic workflow skills for paper writing, venue adaptation, publication-grade figures, and editable academic presentations.",
+      "author": {
+        "name": "RTCartist"
+      },
+      "keywords": [
+        "academic",
+        "paper",
+        "writing",
+        "figure",
+        "presentation",
+        "ppt"
+      ],
+      "category": "academic"
+    }
+  ]
+}

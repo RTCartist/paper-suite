@@ -1,0 +1,7 @@
+interface:
+  display_name: "Academic Figures"
+  short_description: "Create and inspect paper figures"
+  default_prompt: "Use $figure to create a paper-quality plot, diagram, venue restyle, or figure defect report."
+
+policy:
+  allow_implicit_invocation: true

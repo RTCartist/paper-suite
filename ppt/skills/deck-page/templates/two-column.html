@@ -1,0 +1,45 @@
+<!-- Two-column slide template
+     用途: 2 figures side-by-side, OR figure + bullet
+     字号: 标题 28pt, bullet 20pt
+     布局: 50/50 split
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Two-column Slide</title>
+<style>
+    body { margin: 0; padding: 0; font-family: "Helvetica Neue", Arial, sans-serif; background: #ffffff; }
+    .slide { width: 1280px; height: 720px; padding: 60px 80px; box-sizing: border-box; }
+    .title { color: #1a1a1a; font-size: 28pt; font-weight: 700; line-height: 1.2; margin-bottom: 8px; }
+    .accent-bar { width: 60px; height: 3px; background: #0072B2; margin-bottom: 24px; }
+    .content { display: flex; gap: 40px; height: calc(100% - 110px); }
+    .column { flex: 1; display: flex; flex-direction: column; }
+    .figure-box { flex: 1.5; background: #f8f9fa; border-radius: 4px; display: flex; align-items: center; justify-content: center; padding: 16px; margin-bottom: 12px; }
+    .figure-placeholder { color: #999; font-size: 16pt; text-align: center; }
+    .caption { color: #1a1a1a; font-size: 16pt; line-height: 1.4; font-style: italic; text-align: center; }
+    .bullet { color: #1a1a1a; font-size: 20pt; line-height: 1.4; margin-bottom: 12px; padding-left: 20px; position: relative; }
+    .bullet::before { content: "▸"; position: absolute; left: 0; color: #0072B2; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="slide">
+    <div class="title">[Comparison Title — e.g. "Our method vs prior SOTA on 3 benchmarks"]</div>
+    <div class="accent-bar"></div>
+    <div class="content">
+        <div class="column">
+            <div class="figure-box">
+                <div class="figure-placeholder">[Figure A here — e.g. "Bar chart: ImageNet accuracy"]</div>
+            </div>
+            <div class="caption">[Caption A — specific to figure A]</div>
+        </div>
+        <div class="column">
+            <div class="figure-box">
+                <div class="figure-placeholder">[Figure B here — e.g. "Table: comparison to 4 SOTA"]</div>
+            </div>
+            <div class="caption">[Caption B — specific to figure B]</div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

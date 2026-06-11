@@ -1,0 +1,7 @@
+interface:
+  display_name: "Paper Suite"
+  short_description: "Academic writing, figures, and decks"
+  default_prompt: "Use $paper-suite, $paper-writing, $paper-figure, or $paper-ppt for academic prose, figures, and decks."
+
+policy:
+  allow_implicit_invocation: true

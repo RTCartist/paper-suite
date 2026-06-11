@@ -1,0 +1,141 @@
+[
+{
+  "scenario": "conference-talk",
+  "duration_min": 18,
+  "slides": [
+    {
+      "layout": "cover",
+      "venue": "CVPR 2016 · Best Paper Award",
+      "title": "Deep Residual Learning for Image Recognition",
+      "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun",
+      "affiliation": "Microsoft Research",
+      "date": "December 10, 2015",
+      "notes": "Hi everyone. I'm Kaiming He from Microsoft Research. Today I'll present our work on Deep Residual Learning, which won the Best Paper Award at CVPR 2016."
+    },
+    {
+      "layout": "one-idea",
+      "title": "Deeper networks are harder to train",
+      "figure": "[Figure 1 from He et al. 2016: training error (left) and test error (right) on CIFAR-10 with 20-layer vs 56-layer networks]",
+      "bullets": [
+        "Naive stacking of layers: 56-layer plain net has HIGHER training error than 20-layer",
+        "Not overfitting - this is an optimization problem, not a generalization problem",
+        "Vanishing gradient? No - deeper plain net still converges",
+        "Our hypothesis: explicit reformulation makes deep networks easier to optimize"
+      ],
+      "notes": "We start with a question: can we just stack more layers? Deeper networks should be more powerful, but in practice, training them is harder."
+    },
+    {
+      "layout": "one-idea",
+      "title": "The degradation problem: not overfitting",
+      "figure": "[Plot: training error vs # of parameters for 20-layer and 56-layer plain nets]",
+      "bullets": [
+        "On CIFAR-10, 56-layer plain net has higher training error than 20-layer",
+        "Same training set, same optimization",
+        "Deeper plain net cannot even reach the same training loss",
+        "This is NOT a generalization problem - it's an optimization problem"
+      ],
+      "notes": "Here we show that on CIFAR-10, a 56-layer plain net has HIGHER training error than a 20-layer plain net."
+    },
+    {
+      "layout": "one-idea",
+      "title": "Our solution: residual learning",
+      "figure": "[Diagram: standard layer vs residual layer with shortcut connection]",
+      "bullets": [
+        "Insight: instead of learning H(x), let the layers learn the RESIDUAL F(x) = H(x) - x",
+        "If optimal mapping is close to identity, the residual is easier to learn",
+        "Reformulate the layer as y = F(x, W_i) + x",
+        "Implemented via a shortcut connection (identity mapping)"
+      ],
+      "notes": "Our insight: instead of learning the underlying mapping H(x), let the layers learn the RESIDUAL F(x) = H(x) - x."
+    },
+    {
+      "layout": "one-idea",
+      "title": "ResNet block design",
+      "figure": "[Diagram: 2-layer residual block (left) and 3-layer bottleneck block (right)]",
+      "bullets": [
+        "Basic block: 2 conv layers with shortcut (for ResNet-18/34)",
+        "Bottleneck block: 3 conv layers (1x1, 3x3, 1x1) for deeper nets (ResNet-50/101/152)",
+        "Both blocks end with identity addition and ReLU",
+        "Bottleneck reduces parameters by ~10x for similar accuracy"
+      ],
+      "notes": "Let me show you the two block designs we use."
+    },
+    {
+      "layout": "one-idea",
+      "title": "ImageNet results: 3.57% top-5 error",
+      "figure": "[Table: ResNet-152 vs VGG-19, GoogLeNet, PReLU-net on ImageNet test set]",
+      "bullets": [
+        "152-layer ResNet: 3.57% top-5 error on ImageNet test set",
+        "8x deeper than VGG nets, but still has lower complexity",
+        "Ensemble: 3.57% top-5, winning 1st place at ILSVRC 2015"
+      ],
+      "notes": "On ImageNet-1K, our 152-layer ResNet achieves 3.57% top-5 error on the test set."
+    },
+    {
+      "layout": "one-idea",
+      "title": "Ablation: depth matters (with residuals)",
+      "figure": "[Plot: training error vs iteration for plain vs ResNet at 18, 34, 50, 101, 152 layers]",
+      "bullets": [
+        "Plain networks: 18 -> 34 -> 50 -> 152, training error INCREASES",
+        "ResNets: same depth progression, training error DECREASES monotonically",
+        "Residual connection makes deep networks optimizable again",
+        "Optimization difficulty, not model capacity, was the bottleneck"
+      ],
+      "notes": "Plain networks: depth 18 to 34 to 50 to 152, training error increases. ResNets: same depth progression, training error decreases monotonically."
+    },
+    {
+      "layout": "one-idea",
+      "title": "Comparison to prior SOTA",
+      "figure": "[Bar chart: top-1 / top-5 error for ResNet-152, VGG-19, GoogLeNet, PReLU-net]",
+      "bullets": [
+        "ResNet-152: 21.43% top-1, 3.57% top-5 (single model)",
+        "VGG-19: 24.4% top-1 (worse, and 2x more params)",
+        "GoogLeNet: 27.2% top-1 (worse, and shallower)",
+        "ResNet: deeper AND simpler AND better"
+      ],
+      "notes": "ResNet wins on top-1 and top-5 error with lower model complexity."
+    },
+    {
+      "layout": "one-idea",
+      "title": "Generalization to other tasks",
+      "figure": "[Bar chart: detection / segmentation mAP for VGG-16, ResNet-101]",
+      "bullets": [
+        "Faster R-CNN + ResNet-101: 1st place in COCO 2015 detection",
+        "ResNet-152: 1st place in ImageNet detection, ImageNet localization",
+        "ResNet-101: 1st place in COCO 2015 segmentation",
+        "Same idea works across vision tasks"
+      ],
+      "notes": "Same idea works for object detection (Faster R-CNN + ResNet) and semantic segmentation."
+    },
+    {
+      "layout": "one-idea",
+      "title": "Limitations",
+      "figure": "[Table: ResNet depth vs ImageNet top-1 accuracy, plateau at 200+ layers]",
+      "bullets": [
+        "Not free: careful initialization + BatchNorm required for very deep variants",
+        "At extreme depths (>200 layers), diminishing returns appear",
+        "For practical range of 50-152 layers, the improvement is consistent",
+        "Training cost scales with depth (longer schedules needed)"
+      ],
+      "notes": "ResNets are not free - they require careful initialization and batch normalization for very deep variants."
+    },
+    {
+      "layout": "one-idea",
+      "title": "Take-home: depth matters, residuals help",
+      "figure": "[Summary diagram showing plain network vs residual network depth trade-off]",
+      "bullets": [
+        "Depth matters: deeper networks should be more powerful",
+        "Naive stacking doesn't work because of degradation",
+        "Residual connections fix this: simple implementation, big result",
+        "Implication: this idea generalizes to many other tasks"
+      ],
+      "notes": "Three things to take away. One: depth matters. Two: naive stacking doesn't work. Three: residual connections fix this."
+    },
+    {
+      "layout": "closing",
+      "main": "Thanks! Questions?",
+      "sub": "Code at github.com (CVPR 2016 Best Paper)",
+      "contact": "kaiminghe@microsoft.com"
+    }
+  ]
+}

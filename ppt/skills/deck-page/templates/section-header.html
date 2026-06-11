@@ -1,0 +1,27 @@
+<!-- Section header slide template
+     用途: 学术 deck 章节切换 (e.g. "Method" / "Results" / "Conclusion")
+     字号: 标题 48pt, 副标题 18pt
+     布局: 居中, 大留白, 一根横线
+     设计原则: 极简, 不分心
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Section Header</title>
+<style>
+    body { margin: 0; padding: 0; font-family: "Helvetica Neue", Arial, sans-serif; background: #ffffff; }
+    .slide { width: 1280px; height: 720px; padding: 80px 100px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+    .accent-line { width: 120px; height: 6px; background: #0072B2; margin-bottom: 32px; }
+    .title { color: #1a1a1a; font-size: 48pt; font-weight: 700; line-height: 1.1; text-align: center; }
+    .subtitle { color: #666666; font-size: 18pt; font-weight: 400; margin-top: 16px; text-align: center; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="slide">
+    <div class="accent-line"></div>
+    <div class="title">[Section Name — e.g. "Method"]</div>
+    <div class="subtitle">[Optional context — e.g. "How we design the residual block"]</div>
+</div>
+</body>
+</html>

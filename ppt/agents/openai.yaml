@@ -1,0 +1,7 @@
+interface:
+  display_name: "Academic PPT"
+  short_description: "Build academic outlines, slides, and notes"
+  default_prompt: "Use $ppt to make an academic deck, slide outline, single slide, or speaker notes."
+
+policy:
+  allow_implicit_invocation: true

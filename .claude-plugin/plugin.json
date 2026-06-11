@@ -1,0 +1,19 @@
+{
+  "name": "paper-suite",
+  "version": "0.3.0",
+  "description": "Academic research skill suite for writing, venue adaptation, publication figures, and editable presentation decks.",
+  "author": {
+    "name": "RTCartist"
+  },
+  "homepage": "https://github.com/RTCartist/paper-suite",
+  "repository": "https://github.com/RTCartist/paper-suite",
+  "license": "MIT",
+  "keywords": [
+    "academic",
+    "paper",
+    "writing",
+    "figure",
+    "presentation",
+    "ppt"
+  ]
+}

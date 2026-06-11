@@ -1,0 +1,40 @@
+{
+  "name": "paper-suite",
+  "version": "0.3.0",
+  "description": "Academic research skill suite for Codex and Claude Code: writing, venue adaptation, publication figures, and editable presentation decks. Includes contract-first figure generation, example/PDF style calibration, reviewer checks, rebuttals, matplotlib/TikZ/draw.io figures, figure defect checks, and academic PPTX decks.",
+  "author": {
+    "name": "RTCartist"
+  },
+  "homepage": "https://github.com/RTCartist/paper-suite",
+  "repository": "https://github.com/RTCartist/paper-suite",
+  "license": "MIT",
+  "keywords": [
+    "academic",
+    "paper",
+    "writing",
+    "figure",
+    "presentation",
+    "ppt",
+    "codex",
+    "claude-code"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Paper Suite",
+    "shortDescription": "Academic writing, figures, and decks",
+    "longDescription": "Use Paper Suite via $paper-suite, $paper-writing, $paper-figure, and $paper-ppt to polish academic prose, remove AI-tell wording, adapt manuscripts to target venues, learn writing and visual style from example papers or PDFs, craft abstracts, review drafts, write rebuttals, generate contract-first publication figures, check figure defects, and build editable academic PPTX decks.",
+    "developerName": "Paper Suite",
+    "category": "Research",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use $paper-writing to polish this paragraph from example PDFs.",
+      "Use $paper-figure to make a Nature-style figure from this data.",
+      "Use $paper-ppt to create an editable conference-talk deck."
+    ],
+    "brandColor": "#2563EB"
+  }
+}

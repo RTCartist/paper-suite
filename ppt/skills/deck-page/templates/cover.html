@@ -1,0 +1,34 @@
+<!-- Cover slide template
+     用途: 学术 deck 第 1 张
+     字号: 标题 36pt, 作者 20pt, 机构 16pt, 日期 14pt
+     布局: 16:9, 居中, 大量留白
+     设计原则: 学术风 (无杂志风, 无装饰)
+     注意: 不依赖任何外部 CSS/JS, 独立可运行
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cover Slide</title>
+<style>
+    body { margin: 0; padding: 0; font-family: "Helvetica Neue", Arial, sans-serif; background: #ffffff; }
+    .slide { width: 1280px; height: 720px; padding: 80px 100px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+    .venue { color: #0072B2; font-size: 18pt; font-weight: 600; margin-bottom: 32px; }
+    .title { color: #1a1a1a; font-size: 36pt; font-weight: 700; line-height: 1.2; margin-bottom: 24px; }
+    .authors { color: #2a2a2a; font-size: 20pt; line-height: 1.4; margin-bottom: 12px; }
+    .affil { color: #666666; font-size: 16pt; font-style: italic; margin-bottom: 32px; }
+    .date { color: #999999; font-size: 14pt; }
+    .accent-bar { width: 80px; height: 4px; background: #0072B2; margin-bottom: 24px; }
+</style>
+</head>
+<body>
+<div class="slide">
+    <div class="venue">[Venue / Talk Type — e.g. "NeurIPS 2026 · Oral"]</div>
+    <div class="title">[Paper Title — e.g. "Highly accurate protein structure prediction with AlphaFold"]</div>
+    <div class="accent-bar"></div>
+    <div class="authors">[First Author, Second Author, Third Author]</div>
+    <div class="affil">[Affiliation · e.g. "DeepMind, London UK"]</div>
+    <div class="date">[Date · e.g. "December 12, 2026"]</div>
+</div>
+</body>
+</html>
